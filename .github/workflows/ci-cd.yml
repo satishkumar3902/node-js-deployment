@@ -1,0 +1,39 @@
+name: Node.js CI-CD Pipeline
+
+on:
+  push:
+
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+
+  # JOB 1: TEST APPLICATION
+  test:
+    name: Test Node.js Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check application syntax
+        run: node --check app.js
+
+      - name: Run application tests
+        run: npm test
+
+
+ 
+ 
